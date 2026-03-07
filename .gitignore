@@ -1,0 +1,29 @@
+# Virtual Environments
+venv/
+openwebui-venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Vector Databases
+chroma_db/
+chroma_db_opencart/
+mlx_data/
+
+# Logs
+*.log
+
+# Secrets
+.webui_secret_key
+.env
+
+# MacOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Downloaded Code Bases and Dependencies (Optional: uncomment if you don't want to push them)
+# opencart/
+# flask/
