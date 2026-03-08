@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>User Account Management</title>
+</head>
+
+<body>
+    <div class="login-container">
+        <h2>Login to your account</h2>
+        <form id="login-form">
+            <div>
+                <label for="input-email">E-Mail Address</label>
+                <input type="text" name="email" value="" placeholder="E-Mail Address" id="input-email"
+                    class="form-control" data-testid="login-email">
+            </div>
+            <div>
+                <label for="input-password">Password</label>
+                <input type="password" name="password" value="" placeholder="Password" id="input-password"
+                    class="form-control" data-testid="login-password">
+                <br>
+                <a href="/forgot" id="forgot-password-link">Forgotten Password</a>
+            </div>
+            <button type="submit" id="btn-login" class="btn btn-primary" data-testid="login-button">Login</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault(); // Stop normal form submission
+            window.location.href = '/dashboard.html'; // Redirect to simulate login success!
+        });
+    </script>
+</body>
+
+</html>

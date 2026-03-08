@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Order Management Checkout</title>
+</head>
+
+<body>
+    <div id="app">
+        <h1>Order Checkout Flow</h1>
+
+        <!-- Section 1: Select Product -->
+        <div id="product-section">
+            <h2>1. Select Product</h2>
+            <select id="product-dropdown" data-testid="product-select">
+                <option value="none">--Select an Item--</option>
+                <option value="laptop">Gaming Laptop - $1299</option>
+                <option value="phone">Smart Phone - $899</option>
+            </select>
+            <button id="btn-add-cart" data-testid="add-cart-btn">Add to Cart</button>
+            <p id="cart-status"></p>
+        </div>
+
+        <hr>
+
+        <!-- Section 2: Enter Address -->
+        <div id="address-section">
+            <h2>2. Shipping Address</h2>
+            <input type="text" id="input-address" placeholder="123 Main St" data-testid="address-input">
+            <input type="text" id="input-city" placeholder="Metropolis" data-testid="city-input">
+            <button id="btn-save-address" data-testid="save-address-btn">Save Address</button>
+            <p id="address-status"></p>
+        </div>
+
+        <hr>
+
+        <!-- Section 3: Payment Details -->
+        <div id="payment-section">
+            <h2>3. Payment Details</h2>
+            <input type="text" id="input-card" placeholder="1234-5678-9012-3456" data-testid="card-input">
+            <button id="btn-pay" data-testid="pay-btn">Save Payment</button>
+            <p id="payment-status"></p>
+        </div>
+
+        <hr>
+
+        <!-- Section 4: Buy/Confirmation -->
+        <div id="confirmation-section">
+            <h2>4. Confirm Order</h2>
+            <button id="btn-confirm-order" data-testid="confirm-btn">Place Order</button>
+            <p id="order-success-msg" style="display:none; color:green; font-weight:bold;">Order Placed Successfully!
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('btn-add-cart').addEventListener('click', () => {
+            const dropdown = document.getElementById('product-dropdown');
+            if (dropdown.value !== 'none') {
+                document.getElementById('cart-status').innerText = 'Item added to cart!';
+            }
+        });
+        document.getElementById('btn-save-address').addEventListener('click', () => {
+            document.getElementById('address-status').innerText = 'Address saved!';
+        });
+        document.getElementById('btn-pay').addEventListener('click', () => {
+            document.getElementById('payment-status').innerText = 'Payment method saved!';
+        });
+        document.getElementById('btn-confirm-order').addEventListener('click', () => {
+            document.getElementById('order-success-msg').style.display = 'block';
+        });
+    </script>
+</body>
+
+</html>

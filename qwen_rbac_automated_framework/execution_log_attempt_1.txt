@@ -1,0 +1,329 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.opencart.rbac:rbac-bdd >---------------------
+[INFO] Building rbac-bdd 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ rbac-bdd ---
+[INFO] Deleting /Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ rbac-bdd ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ rbac-bdd ---
+[INFO] Recompiling the module because of changed source code.
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 1 source file with javac [debug target 11] to target/classes
+[WARNING] location of system modules is not set in conjunction with -source 11
+  not setting the location of system modules may lead to class files that cannot run on JDK 11
+    --release 11 is recommended instead of -source 11 -target 11 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ rbac-bdd ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ rbac-bdd ---
+[INFO] Recompiling the module because of changed dependency.
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 2 source files with javac [debug target 11] to target/test-classes
+[WARNING] location of system modules is not set in conjunction with -source 11
+  not setting the location of system modules may lead to class files that cannot run on JDK 11
+    --release 11 is recommended instead of -source 11 -target 11 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ rbac-bdd ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running runner.TestRunner
+
+Scenario: Admin user logs in with valid credentials and has the required permissions # src/test/resources/features/RBAC_Login.feature:9
+Feb 25, 2026 11:18:32 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:18:32 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                              # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with password "admin123"                               # steps.LoginSteps.an_admin_user_with_password(java.lang.String,java.lang.String)
+  And the admin user has permissions to access the "Product Management" section      # steps.LoginSteps.the_admin_user_has_permissions_to_access_the_section(java.lang.String)
+  When the admin user enters their username "admin"                                  # steps.LoginSteps.the_admin_user_enters_their_username(java.lang.String)
+      org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [0c6a673fb3398c09eac4fc14027674e6, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54635}, goog:processID: 70913, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54635/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 0c6a673fb3398c09eac4fc14027674e6
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:200)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:607)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:66)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:364)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:358)
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
+	at jdk.proxy2/jdk.proxy2.$Proxy24.sendKeys(Unknown Source)
+	at pages.LoginPage.enterUsername(LoginPage.java:23)
+	at steps.LoginSteps.the_admin_user_enters_their_username(LoginSteps.java:58)
+	at ✽.the admin user enters their username "admin"(file:///Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/test/resources/features/RBAC_Login.feature:12)
+
+  And the admin user enters their password "admin123"                                # steps.LoginSteps.the_admin_user_enters_their_password(java.lang.String)
+  And the admin user clicks on the login button                                      # steps.LoginSteps.the_admin_user_clicks_on_the_login_button()
+  Then the admin user should be redirected to the dashboard                          # steps.LoginSteps.the_admin_user_should_be_redirected_to_the_dashboard()
+  And the admin user should have access to the "Product Management" section          # steps.LoginSteps.the_admin_user_should_have_access_to_the_section(java.lang.String)
+
+Scenario: Admin user logs in with valid credentials but lacks specific permissions      # src/test/resources/features/RBAC_Login.feature:18
+Feb 25, 2026 11:18:44 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:18:44 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                                 # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with password "admin123"                                  # steps.LoginSteps.an_admin_user_with_password(java.lang.String,java.lang.String)
+  And the admin user does not have permissions to access the "Order Management" section # steps.LoginSteps.the_admin_user_does_not_have_permissions_to_access_the_section(java.lang.String)
+  When the admin user enters their username "admin"                                     # steps.LoginSteps.the_admin_user_enters_their_username(java.lang.String)
+      org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [ca15995a30d13e1f931db4538a9ba30e, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54657}, goog:processID: 70989, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54657/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ca15995a30d13e1f931db4538a9ba30e
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:200)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:607)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:66)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:364)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:358)
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
+	at jdk.proxy2/jdk.proxy2.$Proxy24.sendKeys(Unknown Source)
+	at pages.LoginPage.enterUsername(LoginPage.java:23)
+	at steps.LoginSteps.the_admin_user_enters_their_username(LoginSteps.java:58)
+	at ✽.the admin user enters their username "admin"(file:///Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/test/resources/features/RBAC_Login.feature:21)
+
+  And the admin user enters their password "admin123"                                   # steps.LoginSteps.the_admin_user_enters_their_password(java.lang.String)
+  And the admin user clicks on the login button                                         # steps.LoginSteps.the_admin_user_clicks_on_the_login_button()
+  Then the admin user should be redirected to the dashboard                             # steps.LoginSteps.the_admin_user_should_be_redirected_to_the_dashboard()
+  But the admin user should not have access to the "Order Management" section           # steps.LoginSteps.the_admin_user_should_not_have_access_to_the_section(java.lang.String)
+
+Scenario: Admin user logs in with invalid credentials                        # src/test/resources/features/RBAC_Login.feature:27
+Feb 25, 2026 11:18:55 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:18:55 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                      # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with incorrect password "wrongpassword"        # steps.LoginSteps.an_admin_user_with_incorrect_password(java.lang.String,java.lang.String)
+  When the admin user enters their username "admin"                          # steps.LoginSteps.the_admin_user_enters_their_username(java.lang.String)
+      org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [3383b1ff6b678c8fcbd9692cb93ae654, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54677}, goog:processID: 71057, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54677/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3383b1ff6b678c8fcbd9692cb93ae654
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:200)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:607)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:66)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:364)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:358)
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
+	at jdk.proxy2/jdk.proxy2.$Proxy24.sendKeys(Unknown Source)
+	at pages.LoginPage.enterUsername(LoginPage.java:23)
+	at steps.LoginSteps.the_admin_user_enters_their_username(LoginSteps.java:58)
+	at ✽.the admin user enters their username "admin"(file:///Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/test/resources/features/RBAC_Login.feature:29)
+
+  And the admin user enters their incorrect password "wrongpassword"
+  And the admin user clicks on the login button                              # steps.LoginSteps.the_admin_user_clicks_on_the_login_button()
+  Then an error message should be displayed indicating invalid login details # steps.LoginSteps.an_error_message_should_be_displayed_indicating_invalid_login_details()
+
+Scenario: Admin user tries to access a restricted area without logging in            # src/test/resources/features/RBAC_Login.feature:34
+Feb 25, 2026 11:19:07 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:19:07 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                              # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with password "admin123"                               # steps.LoginSteps.an_admin_user_with_password(java.lang.String,java.lang.String)
+  When the admin user attempts to navigate directly to the "User Management" section # steps.LoginSteps.the_admin_user_attempts_to_navigate_directly_to_the_section(java.lang.String)
+  Then the system should redirect the admin user to the login page                   # steps.LoginSteps.the_system_should_redirect_the_admin_user_to_the_login_page()
+[ERROR] Tests run: 4, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 39.17 s <<< FAILURE! -- in runner.TestRunner
+[ERROR] RBAC) Login.Admin user logs in with valid credentials and has the required permissions(Role-Based Access Control  -- Time elapsed: 14.74 s <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [0c6a673fb3398c09eac4fc14027674e6, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54635}, goog:processID: 70913, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54635/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 0c6a673fb3398c09eac4fc14027674e6
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:200)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:607)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:66)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:364)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:358)
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
+	at jdk.proxy2/jdk.proxy2.$Proxy24.sendKeys(Unknown Source)
+	at pages.LoginPage.enterUsername(LoginPage.java:23)
+	at steps.LoginSteps.the_admin_user_enters_their_username(LoginSteps.java:58)
+	at ✽.the admin user enters their username "admin"(file:///Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/test/resources/features/RBAC_Login.feature:12)
+
+[ERROR] RBAC) Login.Admin user logs in with valid credentials but lacks specific permissions(Role-Based Access Control  -- Time elapsed: 11.39 s <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [ca15995a30d13e1f931db4538a9ba30e, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54657}, goog:processID: 70989, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54657/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ca15995a30d13e1f931db4538a9ba30e
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:200)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:607)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:66)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:364)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:358)
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
+	at jdk.proxy2/jdk.proxy2.$Proxy24.sendKeys(Unknown Source)
+	at pages.LoginPage.enterUsername(LoginPage.java:23)
+	at steps.LoginSteps.the_admin_user_enters_their_username(LoginSteps.java:58)
+	at ✽.the admin user enters their username "admin"(file:///Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/test/resources/features/RBAC_Login.feature:21)
+
+[ERROR] RBAC) Login.Admin user logs in with invalid credentials(Role-Based Access Control  -- Time elapsed: 11.47 s <<< ERROR!
+org.openqa.selenium.NoSuchElementException: 
+no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [3383b1ff6b678c8fcbd9692cb93ae654, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54677}, goog:processID: 71057, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54677/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3383b1ff6b678c8fcbd9692cb93ae654
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:483)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.createException(W3CHttpResponseCodec.java:200)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:133)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:52)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:191)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:200)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:175)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:607)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:66)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:364)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:358)
+	at org.openqa.selenium.support.pagefactory.DefaultElementLocator.findElement(DefaultElementLocator.java:68)
+	at org.openqa.selenium.support.pagefactory.internal.LocatingElementHandler.invoke(LocatingElementHandler.java:38)
+	at jdk.proxy2/jdk.proxy2.$Proxy24.sendKeys(Unknown Source)
+	at pages.LoginPage.enterUsername(LoginPage.java:23)
+	at steps.LoginSteps.the_admin_user_enters_their_username(LoginSteps.java:58)
+	at ✽.the admin user enters their username "admin"(file:///Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/test/resources/features/RBAC_Login.feature:29)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [3383b1ff6b678c8fcbd9692cb93ae654, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54677}, goog:processID: 71057, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54677/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3383b1ff6b678c8fcbd9692cb93ae654
+[ERROR]   no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [0c6a673fb3398c09eac4fc14027674e6, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54635}, goog:processID: 70913, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54635/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 0c6a673fb3398c09eac4fc14027674e6
+[ERROR]   no such element: Unable to locate element: {"method":"css selector","selector":"#input\-username"}
+  (Session info: chrome=146.0.7680.31)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: '4.15.0', revision: '1d14b5521b'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.2', java.version: '25.0.2'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [ca15995a30d13e1f931db4538a9ba30e, findElement {using=id, value=input-username}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.31, chrome: {chromedriverVersion: 146.0.7680.31 (4d3225104176..., userDataDir: /var/folders/kz/zycgcg2d2lj...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54657}, goog:processID: 70989, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54657/devtoo..., se:cdpVersion: 146.0.7680.31, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ca15995a30d13e1f931db4538a9ba30e
+[INFO] 
+[ERROR] Tests run: 4, Failures: 0, Errors: 3, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  40.389 s
+[INFO] Finished at: 2026-02-25T23:19:08Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project rbac-bdd: 
+[ERROR] 
+[ERROR] Please refer to /Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

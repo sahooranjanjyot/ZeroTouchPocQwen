@@ -1,0 +1,300 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.opencart.rbac:rbac-bdd >---------------------
+[INFO] Building rbac-bdd 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ rbac-bdd ---
+[INFO] Deleting /Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ rbac-bdd ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] skip non existing resourceDirectory /Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ rbac-bdd ---
+[INFO] Recompiling the module because of changed source code.
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 1 source file with javac [debug target 11] to target/classes
+[WARNING] location of system modules is not set in conjunction with -source 11
+  not setting the location of system modules may lead to class files that cannot run on JDK 11
+    --release 11 is recommended instead of -source 11 -target 11 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ rbac-bdd ---
+[WARNING] Using platform encoding (UTF-8 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ rbac-bdd ---
+[INFO] Recompiling the module because of changed dependency.
+[WARNING] File encoding has not been set, using platform encoding UTF-8, i.e. build is platform dependent!
+[INFO] Compiling 2 source files with javac [debug target 11] to target/test-classes
+[WARNING] location of system modules is not set in conjunction with -source 11
+  not setting the location of system modules may lead to class files that cannot run on JDK 11
+    --release 11 is recommended instead of -source 11 -target 11 because it sets the location of system modules automatically
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ rbac-bdd ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junit4.JUnit4Provider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running runner.TestRunner
+
+Scenario: Admin user logs in with valid credentials and has the required permissions # src/test/resources/features/RBAC_Login.feature:9
+Feb 25, 2026 11:22:26 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:22:26 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                              # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with password "admin123"
+  And the admin user has permissions to access the "Product Management" section
+  When the admin user enters their username "admin"                                  # steps.LoginSteps.the_admin_user_enters_their_username(java.lang.String)
+  And the admin user enters their password "admin123"                                # steps.LoginSteps.the_admin_user_enters_their_password(java.lang.String)
+  And the admin user clicks on the login button                                      # steps.LoginSteps.the_admin_user_clicks_on_the_login_button()
+  Then the admin user should be redirected to the dashboard
+  And the admin user should have access to the "Product Management" section
+
+Scenario: Admin user logs in with valid credentials but lacks specific permissions      # src/test/resources/features/RBAC_Login.feature:18
+Feb 25, 2026 11:22:28 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:22:28 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                                 # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with password "admin123"
+  And the admin user does not have permissions to access the "Order Management" section
+  When the admin user enters their username "admin"                                     # steps.LoginSteps.the_admin_user_enters_their_username(java.lang.String)
+  And the admin user enters their password "admin123"                                   # steps.LoginSteps.the_admin_user_enters_their_password(java.lang.String)
+  And the admin user clicks on the login button                                         # steps.LoginSteps.the_admin_user_clicks_on_the_login_button()
+  Then the admin user should be redirected to the dashboard
+  But the admin user should not have access to the "Order Management" section
+
+Scenario: Admin user logs in with invalid credentials                        # src/test/resources/features/RBAC_Login.feature:27
+Feb 25, 2026 11:22:29 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:22:29 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                      # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with incorrect password "wrongpassword"
+  When the admin user enters their username "admin"                          # steps.LoginSteps.the_admin_user_enters_their_username(java.lang.String)
+  And the admin user enters their incorrect password "wrongpassword"
+  And the admin user clicks on the login button                              # steps.LoginSteps.the_admin_user_clicks_on_the_login_button()
+  Then an error message should be displayed indicating invalid login details
+
+Scenario: Admin user tries to access a restricted area without logging in            # src/test/resources/features/RBAC_Login.feature:34
+Feb 25, 2026 11:22:31 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 146
+Feb 25, 2026 11:22:31 PM org.openqa.selenium.chromium.ChromiumDriver lambda$new$5
+WARNING: Unable to find version of CDP to use for 146.0.7680.31. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.15.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am on the Opencart login page                                              # steps.LoginSteps.i_am_on_the_opencart_login_page()
+  Given an admin user "admin" with password "admin123"
+  When the admin user attempts to navigate directly to the "User Management" section
+  Then the system should redirect the admin user to the login page
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 6.593 s <<< FAILURE! -- in runner.TestRunner
+[ERROR] RBAC) Login.Admin user logs in with valid credentials and has the required permissions(Role-Based Access Control  -- Time elapsed: 2.142 s <<< ERROR!
+io.cucumber.junit.UndefinedStepException: 
+The step 'an admin user "admin" with password "admin123"' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with password {string}")
+public void an_admin_user_with_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("the admin user has permissions to access the {string} section")
+public void the_admin_user_has_permissions_to_access_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should be redirected to the dashboard")
+public void the_admin_user_should_be_redirected_to_the_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should have access to the {string} section")
+public void the_admin_user_should_have_access_to_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+
+[ERROR] RBAC) Login.Admin user logs in with valid credentials but lacks specific permissions(Role-Based Access Control  -- Time elapsed: 1.475 s <<< ERROR!
+io.cucumber.junit.UndefinedStepException: 
+The step 'an admin user "admin" with password "admin123"' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with password {string}")
+public void an_admin_user_with_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("the admin user does not have permissions to access the {string} section")
+public void the_admin_user_does_not_have_permissions_to_access_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should be redirected to the dashboard")
+public void the_admin_user_should_be_redirected_to_the_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should not have access to the {string} section")
+public void the_admin_user_should_not_have_access_to_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+
+[ERROR] RBAC) Login.Admin user logs in with invalid credentials(Role-Based Access Control  -- Time elapsed: 1.404 s <<< ERROR!
+io.cucumber.junit.UndefinedStepException: 
+The step 'an admin user "admin" with incorrect password "wrongpassword"' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with incorrect password {string}")
+public void an_admin_user_with_incorrect_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the admin user enters their incorrect password {string}")
+public void the_admin_user_enters_their_incorrect_password(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("an error message should be displayed indicating invalid login details")
+public void an_error_message_should_be_displayed_indicating_invalid_login_details() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+
+[ERROR] RBAC) Login.Admin user tries to access a restricted area without logging in(Role-Based Access Control  -- Time elapsed: 1.382 s <<< ERROR!
+io.cucumber.junit.UndefinedStepException: 
+The step 'an admin user "admin" with password "admin123"' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with password {string}")
+public void an_admin_user_with_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the admin user attempts to navigate directly to the {string} section")
+public void the_admin_user_attempts_to_navigate_directly_to_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the system should redirect the admin user to the login page")
+public void the_system_should_redirect_the_admin_user_to_the_login_page() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   The step 'an admin user "admin" with incorrect password "wrongpassword"' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with incorrect password {string}")
+public void an_admin_user_with_incorrect_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the admin user enters their incorrect password {string}")
+public void the_admin_user_enters_their_incorrect_password(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("an error message should be displayed indicating invalid login details")
+public void an_error_message_should_be_displayed_indicating_invalid_login_details() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   The step 'an admin user "admin" with password "admin123"' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with password {string}")
+public void an_admin_user_with_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("the admin user has permissions to access the {string} section")
+public void the_admin_user_has_permissions_to_access_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should be redirected to the dashboard")
+public void the_admin_user_should_be_redirected_to_the_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should have access to the {string} section")
+public void the_admin_user_should_have_access_to_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   The step 'an admin user "admin" with password "admin123"' and 3 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with password {string}")
+public void an_admin_user_with_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Given("the admin user does not have permissions to access the {string} section")
+public void the_admin_user_does_not_have_permissions_to_access_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should be redirected to the dashboard")
+public void the_admin_user_should_be_redirected_to_the_dashboard() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the admin user should not have access to the {string} section")
+public void the_admin_user_should_not_have_access_to_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[ERROR]   The step 'an admin user "admin" with password "admin123"' and 2 other step(s) are undefined.
+You can implement these steps using the snippet(s) below:
+
+@Given("an admin user {string} with password {string}")
+public void an_admin_user_with_password(String string, String string2) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@When("the admin user attempts to navigate directly to the {string} section")
+public void the_admin_user_attempts_to_navigate_directly_to_the_section(String string) {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+@Then("the system should redirect the admin user to the login page")
+public void the_system_should_redirect_the_admin_user_to_the_login_page() {
+    // Write code here that turns the phrase above into concrete actions
+    throw new io.cucumber.java.PendingException();
+}
+
+[INFO] 
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.756 s
+[INFO] Finished at: 2026-02-25T23:22:31Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project rbac-bdd: 
+[ERROR] 
+[ERROR] Please refer to /Users/jyotiranjan/Documents/Spec2CodeAntyGravity/qwen_rbac_automated_framework/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
